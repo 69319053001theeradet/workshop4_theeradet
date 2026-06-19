@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>นายธีรเดช ทองลี — พอร์ตโฟลิโอ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'Sarabun', 'sans-serif'],
+            body: ['Sarabun', 'sans-serif'],
+          },
+          colors: {
+            navy: { DEFAULT: '#0D1B2A', light: '#162336', muted: '#1E2D3D' },
+            indigo: { DEFAULT: '#5C6BF8', light: '#7B88FA', soft: '#EEF0FE' },
+            gold: { DEFAULT: '#F4B942', light: '#FAD27A', soft: '#FEF7E7' },
+            slate: { DEFAULT: '#8892A4', light: '#B0B8C8', soft: '#F0F4FF' },
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'slide-up': 'slideUp 0.7s ease forwards',
+            'fade-in': 'fadeIn 0.5s ease forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            slideUp: {
+              from: { opacity: 0, transform: 'translateY(30px)' },
+              to: { opacity: 1, transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              from: { opacity: 0 },
+              to: { opacity: 1 },
+            },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #0D1B2A;
+      color: #F0F4FF;
+      overflow-x: hidden;
+    }
+
+    /* ── Mesh gradient hero ── */
+    .hero-mesh {
+      background-color: #0D1B2A;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 20% 40%, rgba(244,185,66,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(239,68,68,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 70% at 60% 80%, rgba(244,185,66,0.10) 0%, transparent 60%);
+    }
+
+    nav { backdrop-filter: blur(16px); }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 18px rgba(244,185,66,0.35);
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 18px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #F4B942, transparent);
+    }
+    .timeline-dot {
+      position: absolute;
+      left: 10px; top: 24px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: #F4B942;
+      border: 3px solid #0D1B2A;
+      box-shadow: 0 0 0 3px rgba(244,185,66,0.3);
+    }
+
+    .project-card {
+      background: #162336;
+      border: 1px solid rgba(244,185,66,0.12);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+      position: relative;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #EF4444, #F4B942);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.35); border-color: rgba(244,185,66,0.35); }
+    .project-card:hover::before { transform: scaleX(1); }
+
+    .img-placeholder {
+      background: #1E2D3D;
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .project-card:hover .img-placeholder img {
+      transform: scale(1.05);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #F4B942, #F59E0B);
+      color: #0D1B2A;
+      border-radius: 10px;
+      padding: 13px 28px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: box-shadow 0.25s, transform 0.2s;
+      font-family: 'Sarabun', sans-serif;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 8px 28px rgba(244,185,66,0.4);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #F4B942;
+      border: 1.5px solid rgba(244,185,66,0.4);
+      border-radius: 10px;
+      padding: 13px 28px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.25s, border-color 0.25s, transform 0.2s, color 0.2s;
+      font-family: 'Sarabun', sans-serif;
+    }
+    .btn-secondary:hover {
+      background: rgba(244,185,66,0.1);
+      border-color: rgba(244,185,66,0.8);
+      color: #FAD27A;
+      transform: translateY(-2px);
+    }
+
+    .form-input {
+      background: rgba(255,255,255,0.04);
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: #F0F4FF;
+      font-size: 0.95rem;
+      font-family: 'Sarabun', sans-serif;
+      width: 100%;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: #F4B942;
+      box-shadow: 0 0 0 3px rgba(244,185,66,0.18);
+    }
+    .form-input::placeholder { color: #8892A4; }
+
+    .social-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      color: #8892A4;
+    }
+    .social-icon:hover {
+      background: rgba(244,185,66,0.15);
+      border-color: #F4B942;
+      color: #F4B942;
+      transform: translateY(-3px);
+    }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #F4B942;
+    }
+
+    .nav-link {
+      color: #8892A4;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      font-family: 'Sarabun', sans-serif;
+    }
+    .nav-link:hover { color: #F0F4FF; }
+
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+
+    .tag-red { background: rgba(239,68,68,0.15); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.25); }
+    .tag-gold { background: rgba(244,185,66,0.12); color: #F4B942; border: 1px solid rgba(244,185,66,0.25); }
+    .tag-orange { background: rgba(249,115,22,0.12); color: #FDBA74; border: 1px solid rgba(249,115,22,0.25); }
+    .tag-slate { background: rgba(136,146,164,0.12); color: #B0B8C8; border: 1px solid rgba(136,146,164,0.2); }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-navy/80">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#hero" class="font-display font-bold text-lg tracking-tight text-white">
+        ธีรเดช<span class="text-gold">.</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#skills" class="nav-link">ทักษะ</a>
+        <a href="#experience" class="nav-link">ประวัติ</a>
+        <a href="#projects" class="nav-link">ผลงาน</a>
+        <a href="#contact" class="nav-link">ติดต่อ</a>
+      </div>
+
+      <a href="#contact" class="hidden md:inline-block btn-primary py-2.5 px-5 text-sm">
+        จ้างคุ้มกัน
+      </a>
+
+      <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="เปิดเมนู">
+        <span class="block w-5 h-0.5 bg-slate"></span>
+        <span class="block w-5 h-0.5 bg-slate"></span>
+        <span class="block w-5 h-0.5 bg-slate"></span>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="flex-col md:hidden px-6 pb-5 gap-4 border-t border-white/5 bg-navy/95">
+      <a href="#skills" class="nav-link block pt-4">ทักษะ</a>
+      <a href="#experience" class="nav-link block">ประวัติ</a>
+      <a href="#projects" class="nav-link block">ผลงาน</a>
+      <a href="#contact" class="nav-link block">ติดต่อ</a>
+      <a href="#contact" class="btn-primary inline-block mt-2 text-sm py-2.5 px-5">จ้างคุ้มกัน</a>
+    </div>
+  </nav>
+
+  <section id="hero" class="hero-mesh min-h-screen flex items-center pt-16">
+    <div class="max-w-6xl mx-auto px-6 py-24 w-full">
+      <div class="flex flex-col-reverse lg:flex-row items-center gap-16 lg:gap-24">
+
+        <div class="flex-1 text-center lg:text-left">
+          <p class="section-eyebrow mb-4 reveal">สายบู๊มือพระกาฬ · จังหวัดอุบลราชธานี</p>
+
+          <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl leading-[1.1] tracking-tight text-white mb-5 reveal" style="transition-delay:0.1s">
+            สวัสดี ฉันชื่อ<br class="hidden sm:block" />
+            <span class="bg-gradient-to-r from-red-500 to-gold bg-clip-text text-transparent">นายธีรเดช ทองลี</span>
+          </h1>
+
+          <p class="text-slate-light text-lg sm:text-xl leading-relaxed max-w-lg mx-auto lg:mx-0 mb-9 reveal" style="transition-delay:0.2s">
+            ผู้ช่วยมือขวาคนสนิทของ <strong class="text-white">รปภ. เตชินท์</strong> ผู้เชี่ยวชาญด้านศิลปะการต่อสู้ การรักษาความปลอดภัย และการเคลียร์สถานการณ์ฉุกเฉิน จบจากค่ายมวยและวิทยาลัยเทคนิคอุบลฯ พร้อมลุยและรับจบทุกปัญหาด้วยความเฉียบขาด
+          </p>
+
+          <div class="flex flex-wrap gap-4 justify-center lg:justify-start reveal" style="transition-delay:0.3s">
+            <a href="#projects" class="btn-primary">ดูผลงานลุยๆ</a>
+            <a href="#contact" class="btn-secondary">เรียกกำลังเสริม</a>
+          </div>
+
+          <div class="flex gap-10 justify-center lg:justify-start mt-12 reveal" style="transition-delay:0.4s">
+            <div>
+              <p class="font-display font-bold text-2xl text-white">100+</p>
+              <p class="text-slate text-xs mt-0.5">ภารกิจที่รับจบ</p>
+            </div>
+            <div class="w-px bg-white/10"></div>
+            <div>
+              <p class="font-display font-bold text-2xl text-white">5</p>
+              <p class="text-slate text-xs mt-0.5">ปีในวงการ</p>
+            </div>
+            <div class="w-px bg-white/10"></div>
+            <div>
+              <p class="font-display font-bold text-2xl text-white">0</p>
+              <p class="text-slate text-xs mt-0.5">ประวัติผิดพลาด</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-shrink-0 reveal" style="transition-delay:0.15s">
+          <div class="relative animate-float">
+            <div class="absolute -inset-3 rounded-full bg-gradient-to-br from-red-500/30 to-gold/20 blur-xl"></div>
+            <div class="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-3xl overflow-hidden border-2 border-white/10 shadow-2xl bg-navy-muted">
+              <img src="IMG20260510113537.jpg" alt="นายธีรเดช ทองลี" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 24 24\' fill=\'%231E2D3D\'%3E%3Crect width=\'24\' height=\'24\'/%3E%3Cpath d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\' fill=\'%238892A4\'/%3E%3C/svg%3E';">
+            </div>
+            <div class="absolute -bottom-3 -right-3 bg-navy-light border border-gold/30 rounded-xl px-3 py-2 flex items-center gap-2 shadow-lg">
+              <span class="text-base">🥊</span>
+              <div>
+                <p class="font-display font-semibold text-white text-xs leading-none">ค่ายมวยศิษย์อุบล</p>
+                <p class="text-slate text-[10px] mt-0.5">แชมป์มวยไทยรุ่นไลท์เวท</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex justify-center mt-20 reveal" style="transition-delay:0.5s">
+        <a href="#skills" class="flex flex-col items-center gap-2 group">
+          <span class="text-slate text-xs tracking-widest uppercase font-medium">เลื่อนดูทักษะ</span>
+          <span class="w-px h-8 bg-gradient-to-b from-slate/50 to-transparent group-hover:h-12 transition-all duration-300"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="bg-slate-soft py-24">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="text-center mb-16 reveal">
+        <p class="section-eyebrow mb-3">อาวุธประจำกาย</p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl text-navy tracking-tight">ทักษะและการต่อสู้</h2>
+        <p class="text-slate mt-4 max-w-xl mx-auto">ความสามารถที่หล่อหลอมจากสังเวียนจริงและการฝึกซ้อมอย่างหนักหน่วง เพื่อความปลอดภัยขั้นสูงสุด</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate/10 reveal">
+          <div class="flex items-center gap-3 mb-7">
+            <div class="w-9 h-9 rounded-xl bg-red-100 flex items-center justify-center text-lg">⚔️</div>
+            <h3 class="font-display font-semibold text-navy text-lg">ศิลปะการป้องกันตัวและอาวุธ</h3>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-pill tag-red">🥊 มวยไทย (ขั้นสูง)</span>
+            <span class="skill-pill tag-red">🥷 ศิลปะป้องกันตัวมือเปล่า</span>
+            <span class="skill-pill tag-orange">🗡️ การใช้อาวุธมีด/กระบอง</span>
+            <span class="skill-pill tag-orange">🔫 การใช้อาวุธปืนเบื้องต้น</span>
+            <span class="skill-pill tag-gold">🚔 การขับขี่เชิงยุทธวิธี</span>
+            <span class="skill-pill tag-slate">🚑 ปฐมพยาบาลเบื้องต้น (CPR)</span>
+            <span class="skill-pill tag-slate">🧯 การควบคุมเพลิงไหม้</span>
+            <span class="skill-pill tag-slate">📻 การใช้วิทยุสื่อสาร</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate/10 reveal" style="transition-delay:0.1s">
+          <div class="flex items-center gap-3 mb-7">
+            <div class="w-9 h-9 rounded-xl bg-gold/15 flex items-center justify-center text-lg">🛡️</div>
+            <h3 class="font-display font-semibold text-navy text-lg">ทักษะไหวพริบและไหวพริบ</h3>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-pill tag-gold">👁️ การสังเกตการณ์</span>
+            <span class="skill-pill tag-gold">⚡ การตัดสินใจฉับไว</span>
+            <span class="skill-pill tag-red">💪 ความอดทนสูงส่ง</span>
+            <span class="skill-pill tag-orange">🤝 ทำงานเป็นทีมร่วมกับ รปภ.</span>
+            <span class="skill-pill tag-orange">🗣️ การเจรจาระงับเหตุ</span>
+            <span class="skill-pill tag-slate">🛡️ ความซื่อสัตย์สุจริต</span>
+            <span class="skill-pill tag-slate">🧠 ไหวพริบเอาตัวรอด</span>
+            <span class="skill-pill tag-slate">🏃 ความคล่องตัวสูง</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-10 bg-white rounded-2xl p-6 border border-slate/10 shadow-sm reveal">
+        <p class="text-center text-slate text-sm mb-6 uppercase tracking-widest font-medium">ยุทโธปกรณ์ที่คุ้นเคย</p>
+        <div class="flex flex-wrap justify-center gap-x-10 gap-y-4 text-navy/70 text-sm font-medium">
+          <span>กระบองดิ้วยืดหด</span><span>เครื่องสแกนโลหะ</span><span>กุญแจมือมาตรฐาน</span><span>ไฟฉายแรงสูง (Tactical)</span><span>ระบบกล้อง CCTV</span><span>รถจักรยานยนต์สายตรวจ</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="experience" class="bg-navy py-24">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="text-center mb-16 reveal">
+        <p class="section-eyebrow mb-3">เส้นทางนักสู้</p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl text-white tracking-tight">ประวัติและประสบการณ์</h2>
+        <p class="text-slate mt-4 max-w-xl mx-auto">จากสังเวียนผ้าใบสู่การเป็นผู้ช่วยมือขวาในการรักษาความปลอดภัย</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+
+        <div>
+          <h3 class="font-display font-semibold text-white/70 text-xs uppercase tracking-widest mb-8">ประวัติการทำงาน</h3>
+          <div class="relative pl-10">
+            <div class="timeline-line"></div>
+
+            <div class="relative mb-10 reveal">
+              <div class="timeline-dot"></div>
+              <div class="bg-navy-muted rounded-xl p-6 border border-white/6 hover:border-gold/30 transition-colors duration-300">
+                <div class="flex items-start justify-between gap-4 mb-3">
+                  <div>
+                    <h4 class="font-display font-semibold text-white text-base">มือขวา รปภ. เตชินท์</h4>
+                    <p class="text-gold text-sm mt-0.5">ทีมรักษาความปลอดภัยพิเศษ</p>
+                  </div>
+                  <span class="text-slate text-xs whitespace-nowrap mt-1">2567 – ปัจจุบัน</span>
+                </div>
+                <p class="text-slate-light text-sm leading-relaxed">รับหน้าที่เป็นกำลังเสริมและผู้ติดตาม รปภ. เตชินท์ ดูแลความปลอดภัยในพื้นที่เสี่ยงสูง ระงับเหตุวิวาทและควบคุมฝูงชนอย่างมีประสิทธิภาพด้วยทักษะการต่อสู้มือเปล่า</p>
+                <div class="flex flex-wrap gap-2 mt-4">
+                  <span class="skill-pill tag-gold text-xs py-1 px-3">การคุ้มกัน</span>
+                  <span class="skill-pill tag-red text-xs py-1 px-3">ระงับเหตุ</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative mb-10 reveal" style="transition-delay:0.1s">
+              <div class="timeline-dot" style="background:#F97316;box-shadow:0 0 0 3px rgba(249,115,22,0.3)"></div>
+              <div class="bg-navy-muted rounded-xl p-6 border border-white/6 hover:border-orange-500/30 transition-colors duration-300">
+                <div class="flex items-start justify-between gap-4 mb-3">
+                  <div>
+                    <h4 class="font-display font-semibold text-white text-base">ครูฝึกมวยไทย (พาร์ทไทม์)</h4>
+                    <p class="text-orange-400 text-sm mt-0.5">ค่ายมวยศิษย์อุบล</p>
+                  </div>
+                  <span class="text-slate text-xs whitespace-nowrap mt-1">2565 – 2567</span>
+                </div>
+                <p class="text-slate-light text-sm leading-relaxed">ฝึกสอนทักษะแม่ไม้มวยไทย การป้องกันตัว และเสริมสร้างสมรรถภาพทางร่างกายให้กับเยาวชนและเจ้าหน้าที่รักษาความปลอดภัยในจังหวัดอุบลราชธานี</p>
+                <div class="flex flex-wrap gap-2 mt-4">
+                  <span class="skill-pill tag-orange text-xs py-1 px-3">ฝึกสอน</span>
+                  <span class="skill-pill tag-slate text-xs py-1 px-3">มวยไทย</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-display font-semibold text-white/70 text-xs uppercase tracking-widest mb-8">การศึกษาและการฝึกอบรม</h3>
+
+          <div class="bg-navy-muted rounded-xl p-7 border border-white/6 mb-6 reveal hover:border-gold/25 transition-colors duration-300">
+            <div class="flex gap-4 items-start">
+              <div class="w-12 h-12 rounded-xl bg-slate/10 border border-slate/20 flex items-center justify-center text-2xl flex-shrink-0">⚙️</div>
+              <div class="flex-1">
+                <h4 class="font-display font-semibold text-white text-base">ประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.)</h4>
+                <p class="text-gold text-sm mt-0.5">วิทยาลัยเทคนิคอุบลราชธานี</p>
+                <p class="text-slate text-xs mt-1">สาขาช่างยนต์ · สำเร็จการศึกษาปี 2566</p>
+                <ul class="mt-4 space-y-1.5">
+                  <li class="flex items-start gap-2 text-slate-light text-sm">
+                    <span class="text-gold mt-0.5 flex-shrink-0">▸</span>
+                    มีความรู้เรื่องเครื่องยนต์ สามารถซ่อมแซมยานพาหนะสายตรวจเบื้องต้นได้
+                  </li>
+                  <li class="flex items-start gap-2 text-slate-light text-sm">
+                    <span class="text-gold mt-0.5 flex-shrink-0">▸</span>
+                    เป็นแกนนำนักศึกษาในการจัดระเบียบและดูแลความสงบเรียบร้อยในวิทยาลัย
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-navy-muted rounded-xl p-7 border border-white/6 reveal" style="transition-delay:0.1s">
+            <h4 class="font-display font-semibold text-white/70 text-xs uppercase tracking-widest mb-5">ใบรับรองและรางวัล</h4>
+            <div class="space-y-4">
+              <div class="flex items-center gap-4">
+                <div class="w-9 h-9 rounded-lg bg-red-500/15 flex items-center justify-center text-sm flex-shrink-0">🏆</div>
+                <div>
+                  <p class="font-medium text-white text-sm">แชมป์มวยไทยรุ่น 65 กก.</p>
+                  <p class="text-slate text-xs">รายการมวยภูธร จังหวัดอุบลราชธานี · 2565</p>
+                </div>
+              </div>
+              <div class="w-full h-px bg-white/5"></div>
+              <div class="flex items-center gap-4">
+                <div class="w-9 h-9 rounded-lg bg-emerald-500/15 flex items-center justify-center text-sm flex-shrink-0">🚑</div>
+                <div>
+                  <p class="font-medium text-white text-sm">ใบรับรองการปฐมพยาบาลและกู้ชีพ (CPR)</p>
+                  <p class="text-slate text-xs">สภากาชาดไทย · 2567</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="bg-slate-soft py-24">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="text-center mb-16 reveal">
+        <p class="section-eyebrow mb-3">แฟ้มภารกิจ</p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl text-navy tracking-tight">ผลงานระดับพระกาฬ</h2>
+        <p class="text-slate mt-4 max-w-xl mx-auto">ภาพการปฏิบัติงานจริงที่พิสูจน์ให้เห็นถึงฝีมือและความทุ่มเท</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-6">
+
+        <div class="project-card sm:col-span-2 reveal">
+          <div class="flex flex-col lg:flex-row">
+            <div class="img-placeholder h-64 lg:h-auto lg:w-96 flex-shrink-0">
+              <img src="IMG20260115124301.jpg" alt="กําราบชายคลั่ง" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%231E2D3D\'%3E%3Crect width=\'100\' height=\'100\'/%3E%3Ctext x=\'50\' y=\'50\' font-family=\'sans-serif\' font-size=\'14\' fill=\'%238892A4\' text-anchor=\'middle\' dominant-baseline=\'middle\'%3Eไม่มีรูปภาพ%3C/text%3E%3C/svg%3E';">
+            </div>
+            <div class="p-7 flex flex-col justify-center">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="bg-red-500/20 text-red-500 text-xs font-bold px-2.5 py-1 rounded-full border border-red-500/25">ภารกิจระดับสูง</span>
+                <span class="tag-orange skill-pill text-xs py-1 px-3">ควบคุมสถานการณ์</span>
+              </div>
+              <h3 class="font-display font-bold text-white text-xl mb-3">กําราบชายคลั่งกลางดึก</h3>
+              <p class="text-slate-light text-sm leading-relaxed mb-5 max-w-lg">ได้รับแจ้งเหตุชายคุ้มคลั่งอาละวาดทำลายข้าวของ ผมได้เข้าสนับสนุน รปภ. เตชินท์ ใช้ทักษะศิลปะป้องกันตัวเข้าประชิดและล็อกตัวผู้ก่อเหตุด้วยมือเปล่าอย่างรวดเร็ว โดยไม่มีประชาชนหรือเจ้าหน้าที่ได้รับบาดเจ็บ ก่อนส่งมอบให้เจ้าหน้าที่ตำรวจ</p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="skill-pill tag-red text-xs py-1 px-3">CQC (ต่อสู้ระยะประชิด)</span>
+                <span class="skill-pill tag-slate text-xs py-1 px-3">ไหวพริบ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="img-placeholder h-48">
+            <img src="Messenger_creation_4790913407802171.jpeg" alt="บูรณะวัดไทย" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%231E2D3D\'%3E%3Crect width=\'100\' height=\'100\'/%3E%3Ctext x=\'50\' y=\'50\' font-family=\'sans-serif\' font-size=\'14\' fill=\'%238892A4\' text-anchor=\'middle\' dominant-baseline=\'middle\'%3Eไม่มีรูปภาพ%3C/text%3E%3C/svg%3E';">
+          </div>
+          <div class="p-6">
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="tag-gold skill-pill text-xs py-1 px-3">จิตอาสา</span>
+            </div>
+            <h3 class="font-display font-semibold text-white text-lg mb-2">ผู้นำบูรณะวัดไทย</h3>
+            <p class="text-slate-light text-sm leading-relaxed mb-5">นำกำลังชาวบ้านและเพื่อนร่วมทีมงานรักษาความปลอดภัย ช่วยกันซ่อมแซมและทำความสะอาดวัดที่ทรุดโทรมในพื้นที่ แสดงให้เห็นถึงความเป็นผู้นำและการตอบแทนสังคม</p>
+          </div>
+        </div>
+
+        <div class="project-card reveal" style="transition-delay:0.1s">
+          <div class="img-placeholder h-48">
+            <img src="received_973857774967088.jpeg" alt="อบรมเด็กนักสู้ที่วัดเส้าหลิน" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%231E2D3D\'%3E%3Crect width=\'100\' height=\'100\'/%3E%3Ctext x=\'50\' y=\'50\' font-family=\'sans-serif\' font-size=\'14\' fill=\'%238892A4\' text-anchor=\'middle\' dominant-baseline=\'middle\'%3Eไม่มีรูปภาพ%3C/text%3E%3C/svg%3E';">
+          </div>
+          <div class="p-6">
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="tag-orange skill-pill text-xs py-1 px-3">แลกเปลี่ยนวิชา</span>
+            </div>
+            <h3 class="font-display font-semibold text-white text-lg mb-2">อบรมเด็กนักสู้ที่วัดเส้าหลิน</h3>
+            <p class="text-slate-light text-sm leading-relaxed mb-5">เดินทางไปแลกเปลี่ยนศิลปะการต่อสู้ และได้มีโอกาสเป็นครูฝึกพิเศษสอนพื้นฐานมวยไทยให้กับเณรและเด็กๆ ที่วัดเส้าหลิน เพื่อสานสัมพันธ์และถ่ายทอดวิชา</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="bg-navy py-24">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="text-center mb-16 reveal">
+        <p class="section-eyebrow mb-3">เรียกกำลังเสริม</p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl text-white tracking-tight">ช่องทางติดต่อ</h2>
+        <p class="text-slate mt-4 max-w-md mx-auto">ต้องการมือขวา ต้องการกำลังคุ้มกัน หรือมีเหตุฉุกเฉิน ติดต่อผมได้ 24 ชั่วโมง</p>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+
+        <div class="bg-navy-muted rounded-2xl p-8 sm:p-10 border border-white/6 reveal">
+          <div class="space-y-5">
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-slate text-xs font-medium uppercase tracking-widest mb-2">ชื่อของคุณ</label>
+                <input type="text" class="form-input" placeholder="รปภ. หรือ ผู้จ้างวาน" />
+              </div>
+              <div>
+                <label class="block text-slate text-xs font-medium uppercase tracking-widest mb-2">อีเมลติดต่อกลับ</label>
+                <input type="email" class="form-input" placeholder="example@email.com" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-slate text-xs font-medium uppercase tracking-widest mb-2">ภารกิจที่ต้องการ</label>
+              <input type="text" class="form-input" placeholder="เช่น คุ้มกัน VIP, ตรวจความเรียบร้อย..." />
+            </div>
+
+            <div>
+              <label class="block text-slate text-xs font-medium uppercase tracking-widest mb-2">รายละเอียดสถานการณ์</label>
+              <textarea class="form-input resize-none" rows="5" placeholder="แจ้งพิกัดและรายละเอียดของงาน..."></textarea>
+            </div>
+
+            <button id="submit-btn" class="btn-primary w-full py-4 text-center flex items-center justify-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              ส่งสัญญาณเรียกตัว
+            </button>
+
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 my-8 reveal">
+          <div class="flex-1 h-px bg-white/8"></div>
+          <span class="text-slate text-xs uppercase tracking-widest">ติดต่อสายตรง</span>
+          <div class="flex-1 h-px bg-white/8"></div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 reveal">
+
+          <a href="tel:0656883968" title="โทรศัพท์" class="social-icon group w-auto px-4 gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-sm font-display font-medium">065-688-3968</span>
+          </a>
+
+          <a href="mailto:armmee020@gmail.com" title="อีเมล" class="social-icon group w-auto px-4 gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-sm font-display font-medium">armmee020@gmail.com</span>
+          </a>
+
+          <div title="Roblox Username" class="social-icon group w-auto px-4 gap-2 cursor-pointer border-slate/20">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="6" width="20" height="12" rx="2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="8" cy="12" r="1" fill="currentColor"/>
+              <path d="M14 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M16 10v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="text-sm font-display font-medium">Roblox: upperparts2</span>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-navy-light border-t border-white/5 py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate text-sm">
+      <p class="font-display font-semibold text-white/60">ธีรเดช<span class="text-gold">.</span></p>
+      <p>ออกแบบและพัฒนาพอร์ตโฟลิโอ · © 2569</p>
+      <p>เตรียมพร้อมปกป้อง 🛡️ จากอุบลราชธานี</p>
+    </div>
+  </footer>
+
+  <script>
+    // ── เปิด/ปิดเมนูมือถือ ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // ── Scroll reveal ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Smooth scroll ──
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ── ปุ่มส่งฟอร์ม ──
+    const submitBtn = document.getElementById('submit-btn');
+    submitBtn.addEventListener('click', () => {
+      submitBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> รับทราบภารกิจ!`;
+      submitBtn.style.background = 'linear-gradient(135deg, #10B981, #059669)';
+      setTimeout(() => {
+        submitBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> ส่งสัญญาณเรียกตัว`;
+        submitBtn.style.background = '';
+      }, 3000);
+    });
+  </script>
+
+</body>
+</html>
